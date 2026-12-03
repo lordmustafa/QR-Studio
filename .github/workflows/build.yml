@@ -1,5 +1,5 @@
-# Builds QR Studio for Windows (.exe) and macOS (.app in a .dmg).
-# Runs on every push to main, on version tags (v1.0.0 ...) and by hand.
+# Builds QR Studio for Windows (.exe), macOS (.dmg), and Linux (.tar.gz).
+# Runs on every push to main, on version tags (v1.1.0 ...) and by hand.
 # Tagged builds are also attached to a GitHub release.
 name: Build apps
 
@@ -20,13 +20,16 @@ jobs:
         include:
           - os: windows-latest
             artifact: QR-Studio-Windows
-            files: dist/QR Studio.exe
+            files: dist/QR-Studio-Windows.exe
           - os: macos-latest      # Apple Silicon
             artifact: QR-Studio-macOS-arm64
-            files: dist/*.dmg
+            files: dist/QR-Studio-macOS-arm64.dmg
           - os: macos-15-intel    # Intel Macs
             artifact: QR-Studio-macOS-x86_64
-            files: dist/*.dmg
+            files: dist/QR-Studio-macOS-x86_64.dmg
+          - os: ubuntu-latest     # Linux x86_64
+            artifact: QR-Studio-Linux-x86_64
+            files: dist/QR-Studio-Linux-x86_64.tar.gz
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +37,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Install Linux system dependencies (Tk & Xvfb)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb libgl1 libglib2.0-0
 
       - name: Install dependencies
         run: |
@@ -50,7 +59,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath "dist/QR Studio.exe" -ArgumentList "--selftest", "selftest.txt" -Wait -PassThru
+          $p = Start-Process -FilePath "dist/QR-Studio-Windows.exe" -ArgumentList "--selftest", "selftest.txt" -Wait -PassThru
           Get-Content selftest.txt
           if ($p.ExitCode -ne 0) { exit 1 }
 
@@ -58,6 +67,12 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           "dist/QR Studio.app/Contents/MacOS/QR Studio" --selftest selftest.txt || (cat selftest.txt; exit 1)
+          cat selftest.txt
+
+      - name: Self-test the Linux build
+        if: runner.os == 'Linux'
+        run: |
+          xvfb-run -a dist/QR-Studio --selftest selftest.txt || (cat selftest.txt; exit 1)
           cat selftest.txt
 
       - uses: actions/upload-artifact@v4

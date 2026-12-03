@@ -13,7 +13,7 @@ Works offline. No ads, no sign-up, no watermark, and the codes never expire.
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
 ![Windows | macOS | Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-475569)
 
-**[Use it online, no download](https://lordmustafa.github.io/QR-Studio/app/)** · 100% in your browser, zero server storage
+**[Use it online, no download](https://qr-studio.m0stafa.dev/app/)** · 100% in your browser, zero server storage
 
 **English** · [العربية](README.ar.md)
 
@@ -23,20 +23,21 @@ Works offline. No ads, no sign-up, no watermark, and the codes never expire.
 
 ## Download
 
-| System | File | Notes |
+| System | Direct Download | Notes |
 |---|---|---|
-| Windows 10 / 11 | `QR Studio.exe` | One file. No install and no Python needed. |
-| macOS (Apple Silicon) | `QR-Studio-…-macOS-arm64.dmg` | Open the disk image and drag the app to Applications. |
-| macOS (Intel) | `QR-Studio-…-macOS-x86_64.dmg` | Same as above. |
+| Windows 10 / 11 | [QR-Studio-Windows.exe](https://github.com/lordmustafa/QR-Studio/releases/latest/download/QR-Studio-Windows.exe) | One file. No install and no Python needed. |
+| macOS (Apple Silicon) | [QR-Studio-macOS-arm64.dmg](https://github.com/lordmustafa/QR-Studio/releases/latest/download/QR-Studio-macOS-arm64.dmg) | Open the disk image and drag the app to Applications. |
+| macOS (Intel) | [QR-Studio-macOS-x86_64.dmg](https://github.com/lordmustafa/QR-Studio/releases/latest/download/QR-Studio-macOS-x86_64.dmg) | Same as above. |
+| Linux (x86_64) | [QR-Studio-Linux-x86_64.tar.gz](https://github.com/lordmustafa/QR-Studio/releases/latest/download/QR-Studio-Linux-x86_64.tar.gz) | Extract and run `./QR-Studio` (standalone, no Python needed). |
 
-Get them from the **[latest release](https://github.com/lordmustafa/QR-Studio/releases/latest)**.
+Or browse the **[latest release](https://github.com/lordmustafa/QR-Studio/releases/latest)**.
 
 The apps are free and not signed with a paid certificate, so the first launch shows a warning:
 
 - **Windows:** SmartScreen shows "Windows protected your PC". Click **More info**, then **Run anyway**.
 - **macOS:** right-click the app, choose **Open**, then **Open** again. You only do this once.
 
-No install? Use the **[web version](https://lordmustafa.github.io/QR-Studio/app/)** in any browser, on a phone or a computer. It runs 100% locally in your browser with zero server calls and does not store anything you type.
+No install? Use the **[web version](https://qr-studio.m0stafa.dev/app/)** in any browser, on a phone or a computer. It runs 100% locally in your browser with zero server calls and does not store anything you type.
 
 On Linux, or to run from source, see [Run from source](#run-from-source).
 

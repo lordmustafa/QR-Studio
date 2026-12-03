@@ -4,13 +4,13 @@
 
 <img src="docs/assets/logo.png" width="112" alt="شعار QR Studio">
 
-# QR Studio: برنامج مجاني لإنشاء رموز QR على ويندوز وماك
+# QR Studio: برنامج مجاني لإنشاء رموز QR على ويندوز وماك ولينكس
 
 أنشئ رموز QR للروابط والواي فاي وجهات الاتصال وواتساب والمواقع والمواعيد.
 أضف ألوانك وشعارك، وتأكد أن الرمز يُقرأ، ثم احفظه بصيغة PNG أو SVG أو PDF.
 يعمل بدون إنترنت، بلا إعلانات ولا تسجيل ولا علامة مائية، والرموز لا تنتهي صلاحيتها.
 
-**[استخدمه أونلاين بدون تحميل](https://lordmustafa.github.io/QR-Studio/app/?lang=ar)** · يعمل 100% داخل متصفحك بدون سيرفر أو تخزين بيانات
+**[استخدمه أونلاين بدون تحميل](https://qr-studio.m0stafa.dev/app/?lang=ar)** · يعمل 100% داخل متصفحك بدون سيرفر أو تخزين بيانات
 
 [English](README.md) · **العربية**
 
@@ -18,17 +18,16 @@
 
 </div>
 
-## التحميل
+## التحميل المباشر
 
-حمّل البرنامج من **[آخر إصدار](https://github.com/lordmustafa/QR-Studio/releases/latest)**:
+| النظام | رابط التحميل المباشر | ملاحظات |
+|---|---|---|
+| ويندوز 10 و11 | [QR-Studio-Windows.exe](https://github.com/lordmustafa/QR-Studio/releases/latest/download/QR-Studio-Windows.exe) | ملف واحد بدون تثبيت وبدون بايثون |
+| ماك (Apple Silicon) | [QR-Studio-macOS-arm64.dmg](https://github.com/lordmustafa/QR-Studio/releases/latest/download/QR-Studio-macOS-arm64.dmg) | افتح الملف واسحبه إلى Applications |
+| ماك (Intel) | [QR-Studio-macOS-x86_64.dmg](https://github.com/lordmustafa/QR-Studio/releases/latest/download/QR-Studio-macOS-x86_64.dmg) | افتح الملف واسحبه إلى Applications |
+| لينكس (x86_64) | [QR-Studio-Linux-x86_64.tar.gz](https://github.com/lordmustafa/QR-Studio/releases/latest/download/QR-Studio-Linux-x86_64.tar.gz) | فك الضغط وشغّل `./QR-Studio` مباشرة |
 
-- **ويندوز 10 و11:** الملف `QR Studio.exe`. ملف واحد يعمل مباشرة بدون تثبيت وبدون بايثون.
-- **ماك بمعالج Apple Silicon:** الملف الذي ينتهي بـ `macOS-arm64.dmg`.
-- **ماك بمعالج Intel:** الملف الذي ينتهي بـ `macOS-x86_64.dmg`.
-
-على الماك افتح ملف `.dmg` واسحب البرنامج إلى مجلد Applications.
-
-لا تريد التثبيت؟ استخدم **[نسخة الويب](https://lordmustafa.github.io/QR-Studio/app/?lang=ar)** من أي متصفح على الموبايل أو الكمبيوتر — تعمل بالكامل داخل المتصفح ولا ترسل أو تخزّن أي بيانات.
+لا تريد التثبيت؟ استخدم **[نسخة الويب](https://qr-studio.m0stafa.dev/app/?lang=ar)** من أي متصفح على الموبايل أو الكمبيوتر — تعمل بالكامل داخل المتصفح ولا ترسل أو تخزّن أي بيانات.
 فيها نفس أنواع الرموز والأنماط والفحص، ولا تحفظ أي شيء تكتبه.
 
 البرنامج غير موقّع بشهادة مدفوعة، لذلك يظهر تنبيه في أول تشغيل:
