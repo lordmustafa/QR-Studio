@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Studio Web — Free, Private QR Code Generator</title>
+<meta name="description" content="100% client-side QR code generator for links, Wi-Fi, contacts, WhatsApp, locations and events. Add colors and logos, export PNG, SVG, PDF or batch ZIP. Nothing is sent to any server.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' mediastream:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <img src="../assets/logo.png" alt="QR Studio" width="32" height="32">
+        <span data-i18n="app_title">QR Studio</span>
+      </a>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="create" role="tab" aria-selected="true" data-i18n="nav_create">New code</button>
+        <button type="button" class="tab-btn" data-tab="batch" role="tab" aria-selected="false" data-i18n="nav_batch">Many codes</button>
+        <button type="button" class="tab-btn" data-tab="scan" role="tab" aria-selected="false" data-i18n="nav_scan">Read a code</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="privacy-pill" id="privacyPill" title="">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="privacy_badge">Private &amp; Offline-Ready</span>
+        </span>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+        <button type="button" class="icon-btn lang-btn" id="langBtn" data-i18n="lang_toggle">العربية</button>
+        <a class="ghost-link" href="../" data-i18n="nav_home">Desktop app</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- CREATE TAB -->
+    <section id="panel-create" class="tab-panel active">
+      <div class="create-grid">
+        <div class="editor-col">
+          <!-- Step 1: Content type -->
+          <div class="card">
+            <h2 class="step-title" data-i18n="step_1">1. What is the code for?</h2>
+            <div class="type-grid" id="typeGrid"></div>
+          </div>
+
+          <!-- Step 2: Details -->
+          <div class="card">
+            <h2 class="step-title" data-i18n="step_2">2. Enter the details</h2>
+            <div class="form-fields" id="formFields"></div>
+          </div>
+
+          <!-- Step 3: Design -->
+          <div class="card">
+            <h2 class="step-title" data-i18n="step_3">3. Choose a look</h2>
+
+            <div class="field-group">
+              <label class="group-label" data-i18n="presets">Quick styles</label>
+              <div class="preset-grid" id="presetGrid"></div>
+            </div>
+
+            <div class="control-grid">
+              <div class="field">
+                <label for="optFillMode" data-i18n="fill_mode">Fill style</label>
+                <select id="optFillMode">
+                  <option value="solid" data-i18n="fill_solid">Solid</option>
+                  <option value="linear_h" data-i18n="fill_linear_h">Gradient ↔</option>
+                  <option value="linear_v" data-i18n="fill_linear_v">Gradient ↕</option>
+                  <option value="diagonal" data-i18n="fill_diagonal">Diagonal ↘</option>
+                  <option value="radial" data-i18n="fill_radial">Radial ◎</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="optFg" data-i18n="fg_color">Code color</label>
+                <input type="color" id="optFg" value="#000000">
+              </div>
+              <div class="field" id="fg2Wrap">
+                <label for="optFg2" data-i18n="fg2_color">Second color</label>
+                <input type="color" id="optFg2" value="#2563eb">
+              </div>
+              <div class="field">
+                <label for="optBg" data-i18n="bg_color">Background</label>
+                <input type="color" id="optBg" value="#ffffff">
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="optTransparent">
+              <span data-i18n="transparent">Transparent background</span>
+            </label>
+
+            <!-- Logo upload -->
+            <div class="sub-section">
+              <div class="sub-head" data-i18n="logo_section">Center logo</div>
+              <div class="row-gap">
+                <label class="btn secondary file-label">
+                  <span data-i18n="logo_upload">Choose logo image</span>
+                  <input type="file" id="optLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+                </label>
+                <button type="button" class="btn secondary hidden" id="btnRemoveLogo" data-i18n="logo_remove">Remove logo</button>
+              </div>
+              <div id="logoOptions" class="hidden sub-body">
+                <div class="field">
+                  <label for="optLogoScale"><span data-i18n="logo_scale">Logo size</span>: <strong id="logoScaleVal">22%</strong></label>
+                  <input type="range" id="optLogoScale" min="10" max="30" value="22">
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="optLogoPlate" checked>
+                  <span data-i18n="logo_plate">White plate behind logo</span>
+                </label>
+                <p class="hint-text" data-i18n="logo_ecc_note">Error correction is automatically set to H when using a logo.</p>
+              </div>
+            </div>
+
+            <!-- More design options -->
+            <details class="more-details">
+              <summary data-i18n="more_options">More design options</summary>
+              <div class="more-body">
+                <div class="control-grid">
+                  <div class="field">
+                    <label for="optModuleStyle" data-i18n="module_style">Dot shape</label>
+                    <select id="optModuleStyle">
+                      <option value="square" data-i18n="mod_square">Square</option>
+                      <option value="rounded" data-i18n="mod_rounded">Rounded</option>
+                      <option value="circle" data-i18n="mod_circle">Circle</option>
+                      <option value="gapped" data-i18n="mod_gapped">Gapped</option>
+                      <option value="diamond" data-i18n="mod_diamond">Diamond</option>
+                      <option value="vbars" data-i18n="mod_vbars">Vertical bars</option>
+                      <option value="hbars" data-i18n="mod_hbars">Horizontal bars</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="optEyeFrameStyle" data-i18n="eye_frame_style">Corner frame</label>
+                    <select id="optEyeFrameStyle">
+                      <option value="square" data-i18n="eye_square">Square</option>
+                      <option value="rounded" data-i18n="eye_rounded">Rounded</option>
+                      <option value="circle" data-i18n="eye_circle">Circle</option>
+                      <option value="leaf" data-i18n="eye_leaf">Leaf</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="optEyeCenterStyle" data-i18n="eye_center_style">Corner center</label>
+                    <select id="optEyeCenterStyle">
+                      <option value="square" data-i18n="eye_square">Square</option>
+                      <option value="rounded" data-i18n="eye_rounded">Rounded</option>
+                      <option value="circle" data-i18n="eye_circle">Circle</option>
+                      <option value="leaf" data-i18n="eye_leaf">Leaf</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="check-row">
+                  <input type="checkbox" id="optCustomEyes">
+                  <span data-i18n="custom_eyes">Custom corner colors</span>
+                </label>
+                <div class="control-grid hidden" id="customEyesWrap">
+                  <div class="field">
+                    <label for="optEyeFrameColor" data-i18n="eye_frame_color">Frame color</label>
+                    <input type="color" id="optEyeFrameColor" value="#000000">
+                  </div>
+                  <div class="field">
+                    <label for="optEyeCenterColor" data-i18n="eye_center_color">Center color</label>
+                    <input type="color" id="optEyeCenterColor" value="#000000">
+                  </div>
+                </div>
+
+                <div class="sub-section">
+                  <div class="sub-head" data-i18n="caption_section">Caption &amp; frame</div>
+                  <div class="control-grid">
+                    <div class="field span-2">
+                      <label for="optCaption" data-i18n="caption_label">Caption under code</label>
+                      <input type="text" id="optCaption" maxlength="60" placeholder="Scan me!">
+                    </div>
+                    <div class="field">
+                      <label for="optCaptionColor" data-i18n="caption_color">Caption color</label>
+                      <input type="color" id="optCaptionColor" value="#000000">
+                    </div>
+                  </div>
+                  <div class="row-gap align-center">
+                    <label class="check-row">
+                      <input type="checkbox" id="optFrame">
+                      <span data-i18n="frame_toggle">Add colored frame</span>
+                    </label>
+                    <input type="color" id="optFrameColor" value="#111827" class="hidden" aria-label="Frame color">
+                  </div>
+                </div>
+
+                <div class="sub-section">
+                  <div class="sub-head" data-i18n="quality_section">Quality &amp; quiet zone</div>
+                  <div class="control-grid">
+                    <div class="field">
+                      <label for="optEcc" data-i18n="ecc_label">Error correction</label>
+                      <select id="optEcc">
+                        <option value="L">L (7%)</option>
+                        <option value="M" selected>M (15%)</option>
+                        <option value="Q">Q (25%)</option>
+                        <option value="H">H (30%)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="optBorder"><span data-i18n="border_label">Border (quiet zone)</span>: <strong id="borderVal">4</strong></label>
+                      <input type="range" id="optBorder" min="0" max="8" value="4">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Preview Column -->
+        <aside class="preview-col">
+          <div class="card sticky-preview">
+            <h2 class="step-title" data-i18n="preview_title">Live preview</h2>
+            <div class="preview-stage" id="previewStage">
+              <canvas id="qrCanvas" class="hidden" aria-label="Generated QR code"></canvas>
+              <div id="previewEmpty" class="preview-empty" data-i18n="err_empty">Fill in the details to see your QR code.</div>
+            </div>
+
+            <div id="statusBar" class="status-bar hidden"></div>
+            <div id="metaInfo" class="meta-info hidden"></div>
+
+            <div class="export-controls">
+              <div class="field">
+                <label for="optFormat" data-i18n="export_format">Format</label>
+                <select id="optFormat">
+                  <option value="png">PNG (300 dpi)</option>
+                  <option value="svg">SVG (Vector)</option>
+                  <option value="pdf">PDF (Print)</option>
+                  <option value="jpg">JPG</option>
+                  <option value="webp">WEBP</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="optSize" data-i18n="export_size">Size</label>
+                <select id="optSize">
+                  <option value="256">256 px</option>
+                  <option value="512">512 px</option>
+                  <option value="1024" selected>1024 px</option>
+                  <option value="2048">2048 px</option>
+                  <option value="4096">4096 px</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn primary full-width" id="btnDownload" disabled data-i18n="btn_download">Download</button>
+            <div class="secondary-actions">
+              <button type="button" class="btn secondary" id="btnCopyImg" disabled data-i18n="btn_copy_img">Copy image</button>
+              <button type="button" class="btn secondary" id="btnCopyText" disabled data-i18n="btn_copy_text">Copy content</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BATCH TAB -->
+    <section id="panel-batch" class="tab-panel">
+      <div class="card narrow-card">
+        <h2 class="step-title" data-i18n="batch_title">Generate many QR codes at once</h2>
+        <p class="sub-text" data-i18n="batch_sub">Enter one item per line (or upload a .txt / .csv file). All codes use your current design from New code and are zipped locally in your browser.</p>
+
+        <div class="field">
+          <textarea id="batchInput" rows="9" placeholder="https://example.com/table-1"></textarea>
+        </div>
+
+        <div class="row-gap wrap-row">
+          <label class="btn secondary file-label">
+            <span data-i18n="batch_upload">Load .txt or .csv</span>
+            <input type="file" id="batchFile" accept=".txt,.csv,text/plain,text/csv" hidden>
+          </label>
+          <select id="batchFormat" aria-label="Batch format">
+            <option value="png">PNG</option>
+            <option value="svg">SVG</option>
+          </select>
+          <button type="button" class="btn primary" id="btnBatchRun" data-i18n="batch_generate">Generate ZIP</button>
+        </div>
+        <p id="batchStatus" class="hint-text"></p>
+      </div>
+    </section>
+
+    <!-- SCAN TAB -->
+    <section id="panel-scan" class="tab-panel">
+      <div class="card narrow-card">
+        <h2 class="step-title" data-i18n="scan_title">Read a QR code</h2>
+        <p class="sub-text" data-i18n="scan_sub">Upload an image, paste a screenshot (Ctrl+V / Cmd+V), or use your camera. Decoding happens locally on your device.</p>
+
+        <div class="row-gap wrap-row">
+          <label class="btn primary file-label">
+            <span data-i18n="scan_upload">Choose image</span>
+            <input type="file" id="scanFile" accept="image/*" hidden>
+          </label>
+          <button type="button" class="btn secondary" id="btnCamera" data-i18n="scan_camera">Start camera</button>
+          <button type="button" class="btn secondary hidden" id="btnCameraStop" data-i18n="scan_stop">Stop camera</button>
+        </div>
+
+        <video id="scanVideo" class="scan-video hidden" autoplay playsinline muted></video>
+        <p id="scanStatus" class="hint-text"></p>
+
+        <div id="scanResultBox" class="scan-result hidden">
+          <label class="group-label" data-i18n="scan_result">Decoded content</label>
+          <pre id="scanResultText"></pre>
+          <div class="row-gap wrap-row">
+            <button type="button" class="btn secondary" id="btnScanCopy" data-i18n="btn_copy_text">Copy content</button>
+            <a class="btn secondary hidden" id="btnScanOpen" href="#" target="_blank" rel="noopener noreferrer" data-i18n="scan_open">Open link</a>
+            <button type="button" class="btn primary" id="btnScanEdit" data-i18n="scan_edit">Edit in New code</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p data-i18n="app_tagline">100% local in your browser · Zero tracking · Nothing stored</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="./qr-core.js"></script>
+<script src="./payloads.js"></script>
+<script src="./renderer.js"></script>
+<script src="./i18n.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
